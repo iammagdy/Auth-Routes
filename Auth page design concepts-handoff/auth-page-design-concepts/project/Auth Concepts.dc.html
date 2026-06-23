@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *{box-sizing:border-box;}
+  input::placeholder{color:#6b6b73;}
+  .lp::placeholder{color:#9ca3af;}
+  .field:focus-within{border-color:#9E1B22 !important;box-shadow:0 0 0 3px rgba(158,27,34,.20);}
+  .field-l:focus-within{border-color:#9E1B22 !important;box-shadow:0 0 0 3px rgba(158,27,34,.12);}
+  @keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+  .grad-crimson{background:linear-gradient(135deg,#E53E3E 0%,#FF6B6B 25%,#C41E3A 50%,#FF8080 75%,#9E1B22 100%);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s ease infinite;}
+</style>
+</helmet>
+
+<div style="min-width:100%;width:max-content;min-height:100vh;box-sizing:border-box;padding:48px;background:#e7e5df;font-family:Inter,sans-serif;">
+  <div style="font:800 22px/1.2 Inter;color:#18181b;letter-spacing:-0.02em;margin-bottom:6px;">WiseResume — Auth page concepts</div>
+  <div style="font:400 14px/1.5 Inter;color:#6b7280;margin-bottom:34px;">Five directions · email &amp; password only · pick one and I'll refine it into the real screen.</div>
+
+  <div style="display:flex;gap:56px;align-items:flex-start;">
+
+    <!-- ════════ 01 — SPLIT SCREEN (dark) ════════ -->
+    <div style="flex:none;">
+      <div style="font:600 13px/1 Inter;color:#52525b;letter-spacing:.04em;margin-bottom:12px;">01 — Split-screen · brand panel</div>
+      <div data-screen-label="01 Split-screen" style="width:1180px;height:760px;background:#fff;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.10);overflow:hidden;display:flex;">
+
+        <!-- form side -->
+        <div style="width:54%;background:#111114;position:relative;display:flex;align-items:center;padding:0 84px;">
+          <div style="position:absolute;top:44px;left:84px;display:flex;align-items:center;gap:11px;">
+            <img src="assets/wiseresume-mark.webp" style="width:34px;height:34px;object-fit:contain;" alt="">
+            <span style="font:700 17px Inter;color:#f4f4f5;letter-spacing:-.01em;">WiseResume<span style="color:#ef5a62;"> AI</span></span>
+          </div>
+          <div style="width:100%;max-width:380px;">
+            <div style="font:600 12px/1 Inter;text-transform:uppercase;letter-spacing:.14em;color:#ef5a62;margin-bottom:18px;">Welcome back</div>
+            <h1 style="font:800 33px/1.1 Inter;color:#fafafa;letter-spacing:-.025em;margin:0 0 10px;">Sign in to your account.</h1>
+            <p style="font:400 15px/1.5 Inter;color:#a1a1aa;margin:0 0 32px;">Pick up right where you left off.</p>
+
+            <label style="display:block;font:600 13px/1 Inter;color:#a1a1aa;margin-bottom:8px;">Email</label>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:52px;padding:0 15px;background:#1a1a1f;border:1px solid #2a2a30;border-radius:12px;margin-bottom:18px;transition:.15s;">
+              <i data-lucide="mail" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="email" placeholder="you@email.com" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font:600 13px/1 Inter;color:#a1a1aa;">Password</label>
+              <a style="font:500 13px/1 Inter;color:#ef5a62;text-decoration:none;cursor:pointer;">Forgot?</a>
+            </div>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:52px;padding:0 15px;background:#1a1a1f;border:1px solid #2a2a30;border-radius:12px;margin-bottom:26px;transition:.15s;">
+              <i data-lucide="lock" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="password" placeholder="••••••••" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+              <i data-lucide="eye" style="width:18px;height:18px;color:#71717a;cursor:pointer;"></i>
+            </div>
+
+            <button style="width:100%;height:52px;border:none;border-radius:14px;background:#9E1B22;color:#fff;font:700 15px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px -4px rgba(158,27,34,.55);transition:.15s;" style-hover="background:#b51f27" style-active="transform:scale(.985)">Login <i data-lucide="arrow-right" style="width:18px;height:18px;"></i></button>
+
+            <p style="text-align:center;font:400 14px/1 Inter;color:#71717a;margin:24px 0 0;">Don't have an account? <a style="color:#ef5a62;font-weight:600;text-decoration:none;cursor:pointer;">Sign up</a></p>
+          </div>
+        </div>
+
+        <!-- brand side -->
+        <div style="width:46%;position:relative;overflow:hidden;background:linear-gradient(150deg,#b51f27 0%,#9E1B22 45%,#7a1218 100%);display:flex;flex-direction:column;justify-content:center;padding:0 60px;">
+          <div style="position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);"></div>
+          <div style="position:absolute;bottom:-100px;left:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.25),transparent 70%);"></div>
+
+          <div style="position:relative;">
+            <h2 style="font:800 30px/1.18 Inter;color:#fff;letter-spacing:-.025em;margin:0 0 12px;">Resumes that<br>get read.</h2>
+            <p style="font:400 15px/1.55 Inter;color:rgba(255,255,255,.82);margin:0 0 34px;max-width:300px;">AI tailors every bullet to the job — and shows you the score before you hit apply.</p>
+
+            <div style="background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);max-width:320px;">
+              <div style="display:flex;align-items:center;gap:18px;">
+                <div style="width:96px;height:96px;border-radius:50%;background:conic-gradient(#9E1B22 0% 92%,#f0dcdd 92% 100%);display:flex;align-items:center;justify-content:center;flex:none;">
+                  <div style="width:72px;height:72px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                    <span style="font:800 26px/1 Inter;color:#9E1B22;">92</span>
+                    <span style="font:600 8px/1 Inter;color:#9ca3af;letter-spacing:.1em;text-transform:uppercase;margin-top:3px;">ATS</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font:700 14px/1.3 Inter;color:#18181b;margin-bottom:4px;">ATS score: strong</div>
+                  <div style="font:400 12.5px/1.4 Inter;color:#6b7280;">Updated live as you edit. +14 since this morning.</div>
+                </div>
+              </div>
+              <div style="height:1px;background:#f0f0f2;margin:18px 0;"></div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:9px;font:500 13px Inter;color:#3f3f46;"><i data-lucide="check" style="width:16px;height:16px;color:#9E1B22;"></i> Keyword match to the job description</div>
+                <div style="display:flex;align-items:center;gap:9px;font:500 13px Inter;color:#3f3f46;"><i data-lucide="check" style="width:16px;height:16px;color:#9E1B22;"></i> Quantified, recruiter-ready bullets</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ 02 — CENTERED CARD (refined dark) ════════ -->
+    <div style="flex:none;">
+      <div style="font:600 13px/1 Inter;color:#52525b;letter-spacing:.04em;margin-bottom:12px;">02 — Centered card · refined</div>
+      <div data-screen-label="02 Centered card" style="width:1180px;height:760px;background:#fff;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.10);overflow:hidden;position:relative;background-color:#0e0e11;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% -5%,rgba(158,27,34,.38),transparent 60%);"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <div style="width:430px;background:#161619;border:1px solid #26262b;border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:44px 44px 36px;">
+            <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:28px;">
+              <img src="assets/wiseresume-mark.webp" style="width:56px;height:56px;object-fit:contain;margin-bottom:14px;" alt="">
+              <div style="font:700 21px Inter;color:#fafafa;letter-spacing:-.02em;">WiseResume<span style="color:#ef5a62;"> AI</span></div>
+              <div style="font:400 14px/1 Inter;color:#a1a1aa;margin-top:7px;">Sign in to continue.</div>
+            </div>
+
+            <label style="display:block;font:600 13px/1 Inter;color:#a1a1aa;margin-bottom:8px;">Email</label>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:52px;padding:0 15px;background:#1d1d22;border:1px solid #2c2c33;border-radius:12px;margin-bottom:16px;transition:.15s;">
+              <i data-lucide="mail" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="email" placeholder="you@email.com" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font:600 13px/1 Inter;color:#a1a1aa;">Password</label>
+              <a style="font:500 13px/1 Inter;color:#ef5a62;text-decoration:none;cursor:pointer;">Forgot?</a>
+            </div>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:52px;padding:0 15px;background:#1d1d22;border:1px solid #2c2c33;border-radius:12px;margin-bottom:24px;transition:.15s;">
+              <i data-lucide="lock" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="password" placeholder="••••••••" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+              <i data-lucide="eye" style="width:18px;height:18px;color:#71717a;cursor:pointer;"></i>
+            </div>
+
+            <button style="width:100%;height:52px;border:none;border-radius:14px;background:#9E1B22;color:#fff;font:700 15px Inter;cursor:pointer;box-shadow:0 6px 18px -4px rgba(158,27,34,.55);transition:.15s;" style-hover="background:#b51f27" style-active="transform:scale(.985)">Login</button>
+
+            <p style="text-align:center;font:400 14px/1 Inter;color:#71717a;margin:22px 0 0;">New here? <a style="color:#ef5a62;font-weight:600;text-decoration:none;cursor:pointer;">Create an account</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ 03 — HERO OVERLAY (dark) ════════ -->
+    <div style="flex:none;">
+      <div style="font:600 13px/1 Inter;color:#52525b;letter-spacing:.04em;margin-bottom:12px;">03 — Full-bleed hero · floating form</div>
+      <div data-screen-label="03 Hero overlay" style="width:1180px;height:760px;background:#fff;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.10);overflow:hidden;position:relative;background-color:#0d0d10;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 12% 40%,rgba(158,27,34,.40),transparent 60%);"></div>
+        <div style="position:absolute;top:40px;left:64px;display:flex;align-items:center;gap:11px;">
+          <img src="assets/wiseresume-mark.webp" style="width:32px;height:32px;object-fit:contain;" alt="">
+          <span style="font:700 16px Inter;color:#f4f4f5;">WiseResume<span style="color:#ef5a62;"> AI</span></span>
+        </div>
+
+        <div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 64px;gap:48px;">
+          <div style="flex:1;max-width:520px;">
+            <div style="font:600 12px/1 Inter;text-transform:uppercase;letter-spacing:.16em;color:#ef5a62;margin-bottom:22px;">AI-powered career platform</div>
+            <h1 style="font:800 56px/1.04 Inter;letter-spacing:-.035em;color:#fafafa;margin:0 0 22px;">Land the<br><span class="grad-crimson">interview.</span></h1>
+            <p style="font:400 18px/1.55 Inter;color:#a1a1aa;margin:0 0 32px;max-width:420px;">AI that builds, tailors, and scores your resume — so the right roles say yes.</p>
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <span style="display:flex;align-items:center;gap:7px;font:500 14px Inter;color:#d4d4d8;"><i data-lucide="check-circle-2" style="width:17px;height:17px;color:#9E1B22;"></i> Free to start</span>
+              <span style="display:flex;align-items:center;gap:7px;font:500 14px Inter;color:#d4d4d8;"><i data-lucide="check-circle-2" style="width:17px;height:17px;color:#9E1B22;"></i> No credit card</span>
+              <span style="display:flex;align-items:center;gap:7px;font:500 14px Inter;color:#d4d4d8;"><i data-lucide="check-circle-2" style="width:17px;height:17px;color:#9E1B22;"></i> AI-powered</span>
+            </div>
+          </div>
+
+          <div style="width:380px;flex:none;background:#15151a;border:1px solid #26262b;border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:36px;">
+            <h2 style="font:700 22px/1.2 Inter;color:#fafafa;letter-spacing:-.02em;margin:0 0 4px;">Welcome back</h2>
+            <p style="font:400 14px/1 Inter;color:#a1a1aa;margin:0 0 26px;">Sign in to your workspace.</p>
+
+            <label style="display:block;font:600 13px/1 Inter;color:#a1a1aa;margin-bottom:8px;">Email</label>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:50px;padding:0 14px;background:#1d1d22;border:1px solid #2c2c33;border-radius:12px;margin-bottom:16px;transition:.15s;">
+              <i data-lucide="mail" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="email" placeholder="you@email.com" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font:600 13px/1 Inter;color:#a1a1aa;">Password</label>
+              <a style="font:500 13px/1 Inter;color:#ef5a62;text-decoration:none;cursor:pointer;">Forgot?</a>
+            </div>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:50px;padding:0 14px;background:#1d1d22;border:1px solid #2c2c33;border-radius:12px;margin-bottom:24px;transition:.15s;">
+              <i data-lucide="lock" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="password" placeholder="••••••••" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+            </div>
+
+            <button style="width:100%;height:50px;border:none;border-radius:14px;background:#9E1B22;color:#fff;font:700 15px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px -4px rgba(158,27,34,.55);transition:.15s;" style-hover="background:#b51f27" style-active="transform:scale(.985)">Login <i data-lucide="arrow-right" style="width:18px;height:18px;"></i></button>
+            <p style="text-align:center;font:400 13.5px/1 Inter;color:#71717a;margin:20px 0 0;">No account? <a style="color:#ef5a62;font-weight:600;text-decoration:none;cursor:pointer;">Sign up free</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ 04 — MINIMAL (light) ════════ -->
+    <div style="flex:none;">
+      <div style="font:600 13px/1 Inter;color:#52525b;letter-spacing:.04em;margin-bottom:12px;">04 — Minimal · light &amp; airy</div>
+      <div data-screen-label="04 Minimal light" style="width:1180px;height:760px;background:#fff;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.10);overflow:hidden;position:relative;">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#9E1B22;"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <div style="width:384px;">
+            <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:40px;">
+              <img src="assets/wiseresume-mark.webp" style="width:48px;height:48px;object-fit:contain;margin-bottom:22px;" alt="">
+              <h1 style="font:700 27px/1.2 Inter;color:#18181b;letter-spacing:-.025em;margin:0 0 8px;">Welcome back</h1>
+              <p style="font:400 15px/1.4 Inter;color:#6b7280;margin:0;">Sign in to your WiseResume account.</p>
+            </div>
+
+            <label style="display:block;font:600 13px/1 Inter;color:#3f3f46;margin-bottom:8px;">Email</label>
+            <div class="field-l" style="display:flex;align-items:center;height:50px;padding:0 16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:18px;transition:.15s;">
+              <input type="email" placeholder="you@email.com" class="lp" style="flex:1;background:transparent;border:none;outline:none;color:#18181b;font:500 15px Inter;">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font:600 13px/1 Inter;color:#3f3f46;">Password</label>
+              <a style="font:500 13px/1 Inter;color:#9E1B22;text-decoration:none;cursor:pointer;">Forgot?</a>
+            </div>
+            <div class="field-l" style="display:flex;align-items:center;height:50px;padding:0 16px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:26px;transition:.15s;">
+              <input type="password" placeholder="••••••••" class="lp" style="flex:1;background:transparent;border:none;outline:none;color:#18181b;font:500 15px Inter;">
+            </div>
+
+            <button style="width:100%;height:50px;border:none;border-radius:14px;background:#9E1B22;color:#fff;font:700 15px Inter;cursor:pointer;transition:.15s;" style-hover="background:#b51f27" style-active="transform:scale(.985)">Login</button>
+
+            <div style="display:flex;align-items:center;gap:14px;margin:30px 0;">
+              <div style="flex:1;height:1px;background:#ececef;"></div>
+              <span style="font:500 12px/1 Inter;color:#9ca3af;">or</span>
+              <div style="flex:1;height:1px;background:#ececef;"></div>
+            </div>
+            <p style="text-align:center;font:400 14px/1 Inter;color:#6b7280;margin:0;">Don't have an account? <a style="color:#9E1B22;font-weight:600;text-decoration:none;cursor:pointer;">Sign up</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ 05 — BOLD / EXPRESSIVE (dark) ════════ -->
+    <div style="flex:none;">
+      <div style="font:600 13px/1 Inter;color:#52525b;letter-spacing:.04em;margin-bottom:12px;">05 — Bold · expressive type</div>
+      <div data-screen-label="05 Bold expressive" style="width:1180px;height:760px;background:#fff;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.10);overflow:hidden;position:relative;background-color:#0b0b0d;">
+        <div style="position:absolute;bottom:-180px;left:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(158,27,34,.45),transparent 65%);"></div>
+        <img src="assets/wiseresume-mark.webp" style="position:absolute;top:-60px;right:-50px;width:340px;height:340px;object-fit:contain;opacity:.10;transform:rotate(8deg);" alt="">
+
+        <div style="position:absolute;top:42px;left:64px;display:flex;align-items:center;gap:11px;">
+          <img src="assets/wiseresume-mark.webp" style="width:32px;height:32px;object-fit:contain;" alt="">
+          <span style="font:700 16px Inter;color:#f4f4f5;">WiseResume<span style="color:#ef5a62;"> AI</span></span>
+        </div>
+
+        <div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 72px;gap:64px;">
+          <div style="flex:1;">
+            <div style="font:600 12px/1 Inter;text-transform:uppercase;letter-spacing:.18em;color:#ef5a62;margin-bottom:24px;">Your career, leveled up</div>
+            <h1 style="font:800 72px/0.98 Inter;letter-spacing:-.045em;margin:0;color:#fafafa;">Get back<br>to <span class="grad-crimson">building.</span></h1>
+            <div style="display:flex;gap:40px;margin-top:44px;">
+              <div>
+                <div style="font:800 34px/1 Inter;color:#fff;letter-spacing:-.03em;">3.2×</div>
+                <div style="font:500 13px/1.3 Inter;color:#a1a1aa;margin-top:6px;">more interviews</div>
+              </div>
+              <div style="width:1px;background:#2a2a30;"></div>
+              <div>
+                <div style="font:800 34px/1 Inter;color:#fff;letter-spacing:-.03em;">92</div>
+                <div style="font:500 13px/1.3 Inter;color:#a1a1aa;margin-top:6px;">avg ATS score</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="width:400px;flex:none;background:#161619;border:1px solid #2c2c33;border-radius:26px;box-shadow:0 30px 70px -24px rgba(0,0,0,.7);padding:40px;position:relative;">
+            <h2 style="font:800 26px/1.1 Inter;color:#fafafa;letter-spacing:-.025em;margin:0 0 28px;">Sign in</h2>
+
+            <label style="display:block;font:600 13px/1 Inter;color:#a1a1aa;margin-bottom:8px;">Email</label>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:54px;padding:0 16px;background:#1f1f24;border:1px solid #2f2f37;border-radius:14px;margin-bottom:16px;transition:.15s;">
+              <i data-lucide="mail" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="email" placeholder="you@email.com" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font:600 13px/1 Inter;color:#a1a1aa;">Password</label>
+              <a style="font:500 13px/1 Inter;color:#ef5a62;text-decoration:none;cursor:pointer;">Forgot?</a>
+            </div>
+            <div class="field" style="display:flex;align-items:center;gap:11px;height:54px;padding:0 16px;background:#1f1f24;border:1px solid #2f2f37;border-radius:14px;margin-bottom:28px;transition:.15s;">
+              <i data-lucide="lock" style="width:18px;height:18px;color:#71717a;"></i>
+              <input type="password" placeholder="••••••••" style="flex:1;background:transparent;border:none;outline:none;color:#f4f4f5;font:500 15px Inter;">
+            </div>
+
+            <button style="width:100%;height:54px;border:none;border-radius:16px;background:#9E1B22;color:#fff;font:700 16px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 22px -4px rgba(158,27,34,.6);transition:.15s;" style-hover="background:#b51f27" style-active="transform:scale(.985)">Login <i data-lucide="arrow-right" style="width:19px;height:19px;"></i></button>
+
+            <p style="text-align:center;font:400 14px/1 Inter;color:#71717a;margin:22px 0 0;">New to WiseResume? <a style="color:#ef5a62;font-weight:600;text-decoration:none;cursor:pointer;">Sign up</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const draw = () => { if (window.lucide) lucide.createIcons(); };
+    draw();
+    setTimeout(draw, 200);
+    setTimeout(draw, 600);
+  }
+}
+</script>
+</body>
+</html>
